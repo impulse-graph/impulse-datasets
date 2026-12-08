@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.common import download_verified, load_imps_metadata  # noqa: E402
 
 NODES_URL = "https://raw.githubusercontent.com/hetio/hetionet/main/hetnet/tsv/hetionet-v1.0-nodes.tsv"
-EDGES_URL = "https://raw.githubusercontent.com/hetio/hetionet/main/hetnet/tsv/hetionet-v1.0-edges.sif.gz"
+EDGES_URL = "https://media.githubusercontent.com/media/hetio/hetionet/main/hetnet/tsv/hetionet-v1.0-edges.sif.gz"
 
 
 def prepare_hetionet(work_dir: Path) -> Path:

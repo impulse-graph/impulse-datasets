@@ -5,10 +5,10 @@ redistributable: false
 download_mode: direct_http
 health_check: head_only
 license: Public-Domain-TIGER-DIMACS9
-license_url: https://www.diag.uniroma1.it/challenge9/download.shtml
+license_url: https://sparse.tamu.edu/GAP/GAP-road
 upstream:
-  project: 9th DIMACS Implementation Challenge — Full USA Road Network (GAPBS road)
-  homepage: https://www.diag.uniroma1.it/challenge9/download.shtml
+  project: 9th DIMACS Implementation Challenge — Full USA Road Network (GAPBS road / SuiteSparse GAP-road)
+  homepage: https://sparse.tamu.edu/GAP/GAP-road
   source_urls:
-    - https://www.diag.uniroma1.it/challenge9/data/USA-road-d/USA-road-d.USA.gr.gz
+    - https://sparse.tamu.edu/MM/GAP/GAP-road.tar.gz
   citation: "Demetrescu C, Goldberg AV, Johnson DS (2009). The Shortest Path Problem: Ninth DIMACS Implementation Challenge. AMS."

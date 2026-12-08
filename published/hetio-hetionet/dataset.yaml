@@ -12,5 +12,5 @@ upstream:
   repository: https://github.com/hetio/hetionet
   source_urls:
     - https://raw.githubusercontent.com/hetio/hetionet/main/hetnet/tsv/hetionet-v1.0-nodes.tsv
-    - https://raw.githubusercontent.com/hetio/hetionet/main/hetnet/tsv/hetionet-v1.0-edges.sif.gz
+    - https://media.githubusercontent.com/media/hetio/hetionet/main/hetnet/tsv/hetionet-v1.0-edges.sif.gz
   citation: "Himmelstein DS et al. (2017). Systematic integration of biomedical knowledge prioritizes drugs for repurposing. eLife 6:e26726. https://doi.org/10.7554/eLife.26726"

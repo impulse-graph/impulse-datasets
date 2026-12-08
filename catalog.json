@@ -112,7 +112,7 @@
       "artifact": "dimacs_road_usa.imps",
       "license": "Public-Domain-TIGER-DIMACS9",
       "license_doc": "recipes/dimacs-road-usa/LICENSE.md",
-      "homepage": "https://www.diag.uniroma1.it/challenge9/download.shtml",
+      "homepage": "https://sparse.tamu.edu/GAP/GAP-road",
       "download_mode": "direct_http",
       "health_check": "head_only",
       "redistributable": false

@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """
-Download 9th DIMACS USA-road-d.USA.gr.gz and emit normalized CSVs + manifest.json
-(with int32 distance weights) for local `impulse-graph build`.
+Download 9th DIMACS USA Road Network (GAPBS `GAP-road` via SuiteSparse Matrix Collection)
+and emit normalized CSVs + manifest.json (with int32 distance weights) for local `impulse-graph build`.
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
-import gzip
+import io
 import json
 import sys
+import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -18,28 +19,42 @@ sys.path.insert(0, str(ROOT))
 
 from scripts.common import download_verified, load_imps_metadata  # noqa: E402
 
-DIMACS_URL = "https://www.diag.uniroma1.it/challenge9/data/USA-road-d/USA-road-d.USA.gr.gz"
+DIMACS_URL = "https://sparse.tamu.edu/MM/GAP/GAP-road.tar.gz"
 
 
 def prepare_dimacs_road(work_dir: Path) -> Path:
     work_dir.mkdir(parents=True, exist_ok=True)
-    gz_path = download_verified(DIMACS_URL, work_dir / "USA-road-d.USA.gr.gz")
+    tgz_path = download_verified(DIMACS_URL, work_dir / "GAP-road.tar.gz")
 
     n_nodes = 0
     edge_count = 0
     with (
-        gzip.open(gz_path, "rt", encoding="utf-8") as fin,
+        tarfile.open(tgz_path, "r:gz") as tf,
         (work_dir / "roads.csv").open("w", encoding="utf-8", newline="") as fout,
     ):
+        member = tf.getmember("GAP-road/GAP-road.mtx")
+        raw_stream = tf.extractfile(member)
+        if raw_stream is None:
+            raise RuntimeError("Missing GAP-road/GAP-road.mtx inside GAP-road.tar.gz")
+        fin = io.TextIOWrapper(raw_stream, encoding="utf-8")
         w = csv.writer(fout)
         w.writerow(["src", "tgt", "distance"])
+        header_seen = False
         for line in fin:
-            if line.startswith("p "):
-                parts = line.split()
-                n_nodes = int(parts[2])
-            elif line.startswith("a "):
-                _, u, v, d = line.split()
-                w.writerow([int(u) - 1, int(v) - 1, int(d)])
+            if not line or line.startswith("%"):
+                continue
+            parts = line.split()
+            if not header_seen:
+                n_nodes = int(parts[0])
+                header_seen = True
+                continue
+            u = int(parts[0]) - 1
+            v = int(parts[1]) - 1
+            d = int(parts[2])
+            w.writerow([u, v, d])
+            edge_count += 1
+            if u != v:
+                w.writerow([v, u, d])
                 edge_count += 1
 
     with (work_dir / "intersections.csv").open("w", encoding="utf-8", newline="") as fn:

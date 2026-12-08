@@ -3,8 +3,8 @@
 | Field | Value |
 | :--- | :--- |
 | **Upstream Project** | 9th DIMACS Implementation Challenge (`USA-road-d.USA`, GAPBS `road` benchmark) |
-| **Official Page** | https://www.diag.uniroma1.it/challenge9/download.shtml |
-| **Source File** | `https://www.diag.uniroma1.it/challenge9/data/USA-road-d/USA-road-d.USA.gr.gz` (`23,947,347` nodes, `58,333,344` weighted arcs) |
+| **Official Page** | https://sparse.tamu.edu/GAP/GAP-road (SuiteSparse mirror of 9th DIMACS Challenge) |
+| **Source File** | `https://sparse.tamu.edu/MM/GAP/GAP-road.tar.gz` (`23,947,347` nodes, `57,708,624` symmetrized weighted arcs) |
 | **Upstream Origin** | U.S. Census Bureau TIGER/Line files processed for the 9th DIMACS Challenge |
 | **Redistributable as Precompiled `.imps`?** | **NO — Recipe Only** (`redistributable: false`) |
 
