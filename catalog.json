@@ -7,7 +7,7 @@
     "hetio-hetionet": {
       "artifact": "hetionet.imps",
       "url": "https://github.com/impulse-graph/impulse-datasets/releases/download/fmt-v0.11/hetionet.imps",
-      "sha256": null,
+      "sha256": "3974970279e7bfe0381bb1cd137664c56a68910ba333d37885f1e909471d57cb",
       "license": "CC0-1.0",
       "license_url": "https://github.com/hetio/hetionet/blob/main/LICENSE.md",
       "license_doc": "published/hetio-hetionet/LICENSE.md",
@@ -19,7 +19,7 @@
     "washu-omnicelltosg": {
       "artifact": "washu_omnicelltosg.imps",
       "url": "https://github.com/impulse-graph/impulse-datasets/releases/download/fmt-v0.11/washu_omnicelltosg.imps",
-      "sha256": null,
+      "sha256": "ca6e078f6eb553b40bf14338390cdae361c629dc62e0fdba8053c0cc0676bcbd",
       "license": "MIT",
       "license_url": "https://github.com/FuhaiLiAiLab/OmniCellTOSG/blob/main/LICENSE",
       "license_doc": "published/washu-omnicelltosg/LICENSE.md",
@@ -31,7 +31,7 @@
     "ogb-arxiv": {
       "artifact": "ogb_arxiv.imps",
       "url": "https://github.com/impulse-graph/impulse-datasets/releases/download/fmt-v0.11/ogb_arxiv.imps",
-      "sha256": null,
+      "sha256": "9083ca27c9ae2e417d1b4887ee296b0f2a38f838f87457258f5b19696d9f9492",
       "license": "ODC-By-1.0",
       "license_url": "https://opendatacommons.org/licenses/by/1-0/",
       "license_doc": "published/ogb-arxiv/LICENSE.md",
@@ -43,7 +43,7 @@
     "pypsa-eur-grid": {
       "artifact": "pypsa_eur_grid.imps",
       "url": "https://github.com/impulse-graph/impulse-datasets/releases/download/fmt-v0.11/pypsa_eur_grid.imps",
-      "sha256": null,
+      "sha256": "f59d631cb02c79bae6a9418002b10d3cc2b906e1076e7e8f52edf1a6f786b2d2",
       "license": "ODbL-1.0",
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
       "license_doc": "published/pypsa-eur-grid/LICENSE.md",
@@ -55,7 +55,7 @@
     "mitre-attack-enterprise": {
       "artifact": "mitre_attack_enterprise.imps",
       "url": "https://github.com/impulse-graph/impulse-datasets/releases/download/fmt-v0.11/mitre_attack_enterprise.imps",
-      "sha256": null,
+      "sha256": "5dc96a945db08d645ac9f703ecedd0c664ac0770da65ebf33d58fef40214115a",
       "license": "Apache-2.0",
       "license_url": "https://github.com/mitre/cti/blob/master/LICENSE.txt",
       "license_doc": "published/mitre-attack-enterprise/LICENSE.md",
@@ -67,7 +67,7 @@
     "impulse-coupled-grid": {
       "artifact": "coupled_grid.imps",
       "url": "https://github.com/impulse-graph/impulse-datasets/releases/download/fmt-v0.11/coupled_grid.imps",
-      "sha256": null,
+      "sha256": "5ec0184fa127a41b124b909a19e08acf499cd58af758a5bdac55ac9941606585",
       "license": "CC0-1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "license_doc": "published/impulse-coupled-grid/LICENSE.md",
@@ -79,7 +79,7 @@
     "impulse-provenance": {
       "artifact": "provenance.imps",
       "url": "https://github.com/impulse-graph/impulse-datasets/releases/download/fmt-v0.11/provenance.imps",
-      "sha256": null,
+      "sha256": "06e773818c9e38bf9c82b26a81306755ceb669c7d90f82aea565f4cff8388c65",
       "license": "CC0-1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "license_doc": "published/impulse-provenance/LICENSE.md",
