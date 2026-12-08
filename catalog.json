@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "format_tag": "fmt-v0.11",
+  "imps_format_version": "0x000B",
+  "release_base_url": "https://github.com/impulse-graph/impulse-datasets/releases/download/fmt-v0.11",
+  "published": {
+    "hetio-hetionet": {
+      "artifact": "hetionet.imps",
+      "url": "https://github.com/impulse-graph/impulse-datasets/releases/download/fmt-v0.11/hetionet.imps",
+      "sha256": null,
+      "license": "CC0-1.0",
+      "license_url": "https://github.com/hetio/hetionet/blob/main/LICENSE.md",
+      "license_doc": "published/hetio-hetionet/LICENSE.md",
+      "homepage": "https://het.io/",
+      "download_mode": "direct_http",
+      "health_check": "full_build",
+      "redistributable": true
+    },
+    "washu-omnicelltosg": {
+      "artifact": "washu_omnicelltosg.imps",
+      "url": "https://github.com/impulse-graph/impulse-datasets/releases/download/fmt-v0.11/washu_omnicelltosg.imps",
+      "sha256": null,
+      "license": "MIT",
+      "license_url": "https://github.com/FuhaiLiAiLab/OmniCellTOSG/blob/main/LICENSE",
+      "license_doc": "published/washu-omnicelltosg/LICENSE.md",
+      "homepage": "https://github.com/FuhaiLiAiLab/OmniCellTOSG",
+      "download_mode": "hf_hub",
+      "health_check": "head_only",
+      "redistributable": true
+    },
+    "ogb-arxiv": {
+      "artifact": "ogb_arxiv.imps",
+      "url": "https://github.com/impulse-graph/impulse-datasets/releases/download/fmt-v0.11/ogb_arxiv.imps",
+      "sha256": null,
+      "license": "ODC-By-1.0",
+      "license_url": "https://opendatacommons.org/licenses/by/1-0/",
+      "license_doc": "published/ogb-arxiv/LICENSE.md",
+      "homepage": "https://ogb.stanford.edu/docs/nodeprop/#ogbn-arxiv",
+      "download_mode": "direct_http",
+      "health_check": "full_build",
+      "redistributable": true
+    },
+    "pypsa-eur-grid": {
+      "artifact": "pypsa_eur_grid.imps",
+      "url": "https://github.com/impulse-graph/impulse-datasets/releases/download/fmt-v0.11/pypsa_eur_grid.imps",
+      "sha256": null,
+      "license": "ODbL-1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "license_doc": "published/pypsa-eur-grid/LICENSE.md",
+      "homepage": "https://zenodo.org/records/14144752",
+      "download_mode": "direct_http",
+      "health_check": "full_build",
+      "redistributable": true
+    },
+    "mitre-attack-enterprise": {
+      "artifact": "mitre_attack_enterprise.imps",
+      "url": "https://github.com/impulse-graph/impulse-datasets/releases/download/fmt-v0.11/mitre_attack_enterprise.imps",
+      "sha256": null,
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/mitre/cti/blob/master/LICENSE.txt",
+      "license_doc": "published/mitre-attack-enterprise/LICENSE.md",
+      "homepage": "https://attack.mitre.org/",
+      "download_mode": "direct_http",
+      "health_check": "full_build",
+      "redistributable": true
+    },
+    "impulse-coupled-grid": {
+      "artifact": "coupled_grid.imps",
+      "url": "https://github.com/impulse-graph/impulse-datasets/releases/download/fmt-v0.11/coupled_grid.imps",
+      "sha256": null,
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_doc": "published/impulse-coupled-grid/LICENSE.md",
+      "homepage": "https://www.impulsegraph.org/research/powergrid/",
+      "download_mode": "synthetic",
+      "health_check": "full_build",
+      "redistributable": true
+    },
+    "impulse-provenance": {
+      "artifact": "provenance.imps",
+      "url": "https://github.com/impulse-graph/impulse-datasets/releases/download/fmt-v0.11/provenance.imps",
+      "sha256": null,
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_doc": "published/impulse-provenance/LICENSE.md",
+      "homepage": "https://www.impulsegraph.org/research/cyber/",
+      "download_mode": "synthetic",
+      "health_check": "full_build",
+      "redistributable": true
+    }
+  },
+  "recipes": {
+    "harvard-primekg": {
+      "artifact": "harvard_primekg.imps",
+      "license": "CC0-1.0-with-upstream-notices",
+      "license_doc": "recipes/harvard-primekg/LICENSE.md",
+      "homepage": "https://zitniklab.hms.harvard.edu/projects/PrimeKG/",
+      "download_mode": "direct_http",
+      "health_check": "head_only",
+      "redistributable": false
+    },
+    "snap-livejournal": {
+      "artifact": "snap_livejournal.imps",
+      "license": "Custom-Academic-SNAP",
+      "license_doc": "recipes/snap-livejournal/LICENSE.md",
+      "homepage": "https://snap.stanford.edu/data/soc-LiveJournal1.html",
+      "download_mode": "direct_http",
+      "health_check": "head_only",
+      "redistributable": false
+    },
+    "dimacs-road-usa": {
+      "artifact": "dimacs_road_usa.imps",
+      "license": "Public-Domain-TIGER-DIMACS9",
+      "license_doc": "recipes/dimacs-road-usa/LICENSE.md",
+      "homepage": "https://www.diag.uniroma1.it/challenge9/download.shtml",
+      "download_mode": "direct_http",
+      "health_check": "head_only",
+      "redistributable": false
+    },
+    "law-twitter-2010": {
+      "artifact": "law_twitter_2010.imps",
+      "license": "Custom-Academic-LAW-SNAP",
+      "license_doc": "recipes/law-twitter-2010/LICENSE.md",
+      "homepage": "https://law.di.unimi.it/webdata/twitter-2010/",
+      "download_mode": "direct_http",
+      "health_check": "head_only",
+      "redistributable": false
+    },
+    "tamu-activsg2000": {
+      "artifact": "tamu_activsg2000.imps",
+      "license": "Free-Commercial-NonCommercial-Citation-Requested",
+      "license_doc": "recipes/tamu-activsg2000/LICENSE.md",
+      "homepage": "https://electricgrids.engr.tamu.edu/electric-grid-test-cases/activsg2000/",
+      "download_mode": "manual_browser",
+      "health_check": "homepage_only",
+      "redistributable": false
+    }
+  }
+}

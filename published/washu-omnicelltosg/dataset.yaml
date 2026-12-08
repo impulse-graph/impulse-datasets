@@ -1,0 +1,16 @@
+name: washu-omnicelltosg
+artifact: washu_omnicelltosg.imps
+format_version: "0x000B"
+redistributable: true
+download_mode: hf_hub
+health_check: head_only
+license: MIT
+license_url: https://github.com/FuhaiLiAiLab/OmniCellTOSG/blob/main/LICENSE
+upstream:
+  project: OmniCellTOSG (Fuhai Li AI Lab, Washington University in St. Louis)
+  homepage: https://github.com/FuhaiLiAiLab/OmniCellTOSG
+  dataset_hub: https://huggingface.co/datasets/FuhaiLiAiLab/OmniCellTOSG_Dataset
+  source_urls:
+    - https://huggingface.co/datasets/FuhaiLiAiLab/OmniCellTOSG_Dataset/resolve/main/internal_edge_index.npy
+    - https://huggingface.co/datasets/FuhaiLiAiLab/OmniCellTOSG_Dataset/resolve/main/ppi_edge_index.npy
+  citation: "Fuhai Li AI Lab (Washington University in St. Louis). OmniCellTOSG: The First Cell Text-Omic Signaling Graphs Dataset."

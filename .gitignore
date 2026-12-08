@@ -1,0 +1,23 @@
+# Zero heavy data blobs or compiled binary snapshots in Git
+*.imps
+*.imps.zst
+*.imps.sha256
+*.bin
+*.tsv
+*.csv
+*.sif
+*.sif.gz
+*.parquet
+*.mtx
+*.zst
+*.tar.gz
+*.zip
+
+# Working / build directories
+work/
+out/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store

@@ -1,0 +1,16 @@
+name: pypsa-eur-grid
+artifact: pypsa_eur_grid.imps
+format_version: "0x000B"
+redistributable: true
+download_mode: direct_http
+health_check: full_build
+license: ODbL-1.0
+license_url: https://opendatacommons.org/licenses/odbl/1-0/
+upstream:
+  project: Prebuilt Electricity Network for PyPSA-Eur (OpenStreetMap v0.6)
+  homepage: https://pypsa-eur.readthedocs.io/
+  zenodo_record: https://zenodo.org/records/14144752
+  source_urls:
+    - https://zenodo.org/records/14144752/files/buses.csv
+    - https://zenodo.org/records/14144752/files/lines.csv
+  citation: "PyPSA-Eur Contributors & OpenStreetMap Contributors (2024). Prebuilt Electricity Network for PyPSA-Eur based on OpenStreetMap Data (v0.6). Zenodo. https://doi.org/10.5281/zenodo.14144752"

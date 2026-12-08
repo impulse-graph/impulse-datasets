@@ -1,0 +1,15 @@
+name: harvard-primekg
+artifact: harvard_primekg.imps
+format_version: "0x000B"
+redistributable: false
+download_mode: direct_http
+health_check: head_only
+license: CC0-1.0-with-upstream-notices
+license_url: https://doi.org/10.7910/DVN/IXA7BM
+upstream:
+  project: PrimeKG — Precision Medicine Knowledge Graph (Harvard Medical School)
+  homepage: https://zitniklab.hms.harvard.edu/projects/PrimeKG/
+  repository: https://github.com/mims-harvard/PrimeKG
+  source_urls:
+    - https://dataverse.harvard.edu/api/access/datafile/6180620
+  citation: "Chandak P, Huang K, Zitnik M (2023). Building a knowledge graph to enable precision medicine. Scientific Data 10:67. https://doi.org/10.1038/s41597-023-01960-3"

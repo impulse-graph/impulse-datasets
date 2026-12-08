@@ -1,0 +1,82 @@
+name: Periodic Source Health & Repo Lint
+
+on:
+  schedule:
+    # Monthly on the 1st at 06:00 UTC
+    - cron: "0 6 1 * *"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_full_builds:
+        description: "Also run dry-run full builds on health_check=full_build datasets"
+        required: false
+        default: false
+        type: boolean
+      impulse_cli_tag:
+        description: "impulse-graph-core release tag for dry-run builds"
+        required: false
+        default: "v0.11.0"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-url-health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout impulse-datasets
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML & run repo lint
+        run: |
+          python -m pip install --upgrade pip pyyaml
+          python scripts/lint_repo.py
+
+      - name: Check upstream URL liveness (respects health_check policy)
+        if: github.event_name != 'pull_request'
+        run: |
+          python scripts/check_sources.py --mode urls
+
+  dry-run-fast-builds:
+    needs: lint-and-url-health
+    if: github.event_name == 'schedule' || inputs.run_full_builds == true
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset:
+          - hetio-hetionet
+          - pypsa-eur-grid
+          - mitre-attack-enterprise
+          - impulse-coupled-grid
+          - impulse-provenance
+    steps:
+      - name: Checkout impulse-datasets
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download official impulse-cli release binary
+        run: |
+          TAG="${{ inputs.impulse_cli_tag || 'v0.11.0' }}"
+          DIST="impulse-cli-${TAG}-linux-x86_64"
+          curl -fsSL "https://github.com/impulse-graph/impulse-graph-core/releases/download/${TAG}/${DIST}.tar.gz" -o /tmp/cli.tar.gz
+          tar -xzf /tmp/cli.tar.gz -C /tmp
+          chmod +x "/tmp/${DIST}/impulse-graph"
+          echo "/tmp/${DIST}" >> "$GITHUB_PATH"
+
+      - name: Dry-run prepare + impulse-graph build + validate
+        run: |
+          python "published/${{ matrix.dataset }}/prepare.py" --work-dir "/tmp/work_${{ matrix.dataset }}"
+          impulse-graph build --manifest "/tmp/work_${{ matrix.dataset }}/manifest.json" --output "/tmp/${{ matrix.dataset }}.imps"
+          impulse-graph snapshot validate "/tmp/${{ matrix.dataset }}.imps" --strict-alignment

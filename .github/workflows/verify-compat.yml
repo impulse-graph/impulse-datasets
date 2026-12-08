@@ -1,0 +1,68 @@
+name: Verify Binary Compatibility (No Rebuild)
+
+on:
+  workflow_dispatch:
+    inputs:
+      impulse_version:
+        description: "Target PyPI impulse-graph version (or 'latest') to test against published .imps"
+        required: true
+        default: "latest"
+        type: string
+      format_tag:
+        description: "Published format release tag to verify"
+        required: true
+        default: "fmt-v0.11"
+        type: string
+  repository_dispatch:
+    types: [impulse-engine-released]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-published-snapshots:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset:
+          - hetio-hetionet
+          - washu-omnicelltosg
+          - ogb-arxiv
+          - pypsa-eur-grid
+          - mitre-attack-enterprise
+          - impulse-coupled-grid
+          - impulse-provenance
+    steps:
+      - name: Checkout impulse-datasets
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install target impulse-graph release
+        run: |
+          python -m pip install --upgrade pip pyyaml
+          VER="${{ inputs.impulse_version || 'latest' }}"
+          if [ "$VER" = "latest" ]; then
+            pip install impulse-graph
+          else
+            pip install "impulse-graph==$VER"
+          fi
+
+      - name: Download already-published .imps & verify SHA-256
+        run: |
+          TAG="${{ inputs.format_tag || 'fmt-v0.11' }}"
+          ARTIFACT=$(python -c 'import yaml; print(yaml.safe_load(open("published/${{ matrix.dataset }}/dataset.yaml"))["artifact"])')
+          mkdir -p /tmp/verify
+          BASE="https://github.com/${{ github.repository }}/releases/download/${TAG}"
+          curl -fsSL "${BASE}/${ARTIFACT}" -o "/tmp/verify/${ARTIFACT}"
+          curl -fsSL "${BASE}/${ARTIFACT}.sha256" -o "/tmp/verify/${ARTIFACT}.sha256"
+          (cd /tmp/verify && sha256sum -c "${ARTIFACT}.sha256")
+          echo "ARTIFACT=${ARTIFACT}" >> "$GITHUB_ENV"
+
+      - name: Run smoke test against published binary
+        run: |
+          python "published/${{ matrix.dataset }}/smoke_test.py" --imps "/tmp/verify/${ARTIFACT}"

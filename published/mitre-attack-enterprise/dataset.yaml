@@ -1,0 +1,15 @@
+name: mitre-attack-enterprise
+artifact: mitre_attack_enterprise.imps
+format_version: "0x000B"
+redistributable: true
+download_mode: direct_http
+health_check: full_build
+license: Apache-2.0
+license_url: https://github.com/mitre/cti/blob/master/LICENSE.txt
+upstream:
+  project: MITRE ATT&CK Enterprise STIX 2.0 CTI
+  homepage: https://attack.mitre.org/
+  repository: https://github.com/mitre/cti
+  source_urls:
+    - https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json
+  citation: "The MITRE Corporation. MITRE ATT&CK Enterprise Knowledge Base (STIX 2.0). https://attack.mitre.org/"

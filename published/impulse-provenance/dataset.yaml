@@ -1,0 +1,14 @@
+name: impulse-provenance
+artifact: provenance.imps
+format_version: "0x000B"
+redistributable: true
+download_mode: synthetic
+health_check: full_build
+license: CC0-1.0
+license_url: https://creativecommons.org/publicdomain/zero/1.0/
+upstream:
+  project: Impulse Graph Synthetic OS Provenance & Attack Graph Benchmark
+  homepage: https://www.impulsegraph.org/research/cyber/
+  generator: published/impulse-provenance/prepare.py (deterministic seed=42)
+  source_urls: []
+  citation: "Impulse Graph Contributors (2026). Synthetic OS Provenance & Attack Graph Benchmark."

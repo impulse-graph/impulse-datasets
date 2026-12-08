@@ -1,0 +1,13 @@
+name: tamu-activsg2000
+artifact: tamu_activsg2000.imps
+format_version: "0x000B"
+redistributable: false
+download_mode: manual_browser
+health_check: homepage_only
+license: Free-Commercial-NonCommercial-Citation-Requested
+license_url: https://electricgrids.engr.tamu.edu/electric-grid-test-cases/activsg2000/
+upstream:
+  project: Texas A&M University Electric Grid Test Case Repository — ACTIVSg2000
+  homepage: https://electricgrids.engr.tamu.edu/electric-grid-test-cases/activsg2000/
+  source_urls: []
+  citation: "Birchfield AB, Xu T, Gegner KM, Shetye KS, Overbye TJ (2017). Grid Structural Characteristics as Validation Criteria for Synthetic Networks. IEEE Trans. Power Systems 32(4):3258-3265."

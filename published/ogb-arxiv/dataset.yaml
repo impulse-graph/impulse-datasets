@@ -1,0 +1,15 @@
+name: ogb-arxiv
+artifact: ogb_arxiv.imps
+format_version: "0x000B"
+redistributable: true
+download_mode: direct_http
+health_check: full_build
+license: ODC-By-1.0
+license_url: https://opendatacommons.org/licenses/by/1-0/
+upstream:
+  project: Open Graph Benchmark — ogbn-arxiv (Stanford)
+  homepage: https://ogb.stanford.edu/docs/nodeprop/#ogbn-arxiv
+  repository: https://github.com/snap-stanford/ogb
+  source_urls:
+    - https://snap.stanford.edu/ogb/data/nodeproppred/arxiv.zip
+  citation: "Hu W, Fey M, Zitnik M, Dong Y, Ren H, Liu B, Catasta M, Leskovec J (2020). Open Graph Benchmark: Datasets for Machine Learning on Graphs. NeurIPS 2020."

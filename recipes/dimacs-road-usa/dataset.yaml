@@ -1,0 +1,14 @@
+name: dimacs-road-usa
+artifact: dimacs_road_usa.imps
+format_version: "0x000B"
+redistributable: false
+download_mode: direct_http
+health_check: head_only
+license: Public-Domain-TIGER-DIMACS9
+license_url: https://www.diag.uniroma1.it/challenge9/download.shtml
+upstream:
+  project: 9th DIMACS Implementation Challenge — Full USA Road Network (GAPBS road)
+  homepage: https://www.diag.uniroma1.it/challenge9/download.shtml
+  source_urls:
+    - https://www.diag.uniroma1.it/challenge9/data/USA-road-d/USA-road-d.USA.gr.gz
+  citation: "Demetrescu C, Goldberg AV, Johnson DS (2009). The Shortest Path Problem: Ninth DIMACS Implementation Challenge. AMS."

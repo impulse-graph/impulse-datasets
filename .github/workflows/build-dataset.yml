@@ -1,0 +1,138 @@
+name: Build & Publish Sample .imps Dataset (Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      dataset:
+        description: "Dataset under published/ to build"
+        required: true
+        type: choice
+        options:
+          - hetio-hetionet
+          - washu-omnicelltosg
+          - ogb-arxiv
+          - pypsa-eur-grid
+          - mitre-attack-enterprise
+          - impulse-coupled-grid
+          - impulse-provenance
+      impulse_cli_tag:
+        description: "impulse-graph-core release tag for impulse-cli (e.g. v0.11.0)"
+        required: true
+        default: "v0.11.0"
+        type: string
+      impulse_py_version:
+        description: "PyPI impulse-graph version (or 'latest') for smoke_test.py"
+        required: true
+        default: "0.11.0"
+        type: string
+      format_tag:
+        description: "Format-versioned release tag (e.g. fmt-v0.11)"
+        required: true
+        default: "fmt-v0.11"
+        type: string
+      publish:
+        description: "Upload .imps + SHA-256 + LICENSE + SLSA provenance to GitHub Release (false = dry-run)"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout impulse-datasets
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Lint repo invariants & verify redistribution gate
+        id: meta
+        run: |
+          python -m pip install --upgrade pip pyyaml numpy
+          python scripts/lint_repo.py
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import yaml
+
+          ds_dir = Path("published/${{ inputs.dataset }}")
+          with (ds_dir / "dataset.yaml").open(encoding="utf-8") as f:
+              meta = yaml.safe_load(f)
+
+          if meta.get("redistributable") is not True:
+              raise SystemExit(f"REFUSED: {ds_dir} does not have redistributable: true")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"artifact={meta['artifact']}\n")
+              out.write(f"license={meta['license']}\n")
+          PY
+
+      - name: Download official impulse-cli release binary
+        run: |
+          TAG="${{ inputs.impulse_cli_tag }}"
+          DIST="impulse-cli-${TAG}-linux-x86_64"
+          curl -fsSL "https://github.com/impulse-graph/impulse-graph-core/releases/download/${TAG}/${DIST}.tar.gz" -o /tmp/cli.tar.gz
+          tar -xzf /tmp/cli.tar.gz -C /tmp
+          chmod +x "/tmp/${DIST}/impulse-graph"
+          echo "/tmp/${DIST}" >> "$GITHUB_PATH"
+          "/tmp/${DIST}/impulse-graph" --version
+
+      - name: Prepare normalized CSVs + manifest.json
+        run: |
+          python "published/${{ inputs.dataset }}/prepare.py" --work-dir "work/${{ inputs.dataset }}"
+
+      - name: Compile & strictly validate .imps with impulse-graph CLI
+        run: |
+          mkdir -p out
+          impulse-graph build \
+            --manifest "work/${{ inputs.dataset }}/manifest.json" \
+            --output "out/${{ steps.meta.outputs.artifact }}"
+          impulse-graph snapshot validate "out/${{ steps.meta.outputs.artifact }}" --strict-alignment
+          impulse-graph snapshot inspect "out/${{ steps.meta.outputs.artifact }}"
+
+      - name: Install impulse-graph Python SDK & run smoke_test.py
+        run: |
+          if [ "${{ inputs.impulse_py_version }}" = "latest" ]; then
+            pip install impulse-graph
+          else
+            pip install "impulse-graph==${{ inputs.impulse_py_version }}"
+          fi
+          python "published/${{ inputs.dataset }}/smoke_test.py" --imps "out/${{ steps.meta.outputs.artifact }}"
+
+      - name: Generate SHA-256 checksum & stage dataset LICENSE
+        run: |
+          cp "published/${{ inputs.dataset }}/LICENSE.md" "out/${{ steps.meta.outputs.artifact }}.LICENSE.md"
+          cd out
+          sha256sum "${{ steps.meta.outputs.artifact }}" > "${{ steps.meta.outputs.artifact }}.sha256"
+          cat "${{ steps.meta.outputs.artifact }}.sha256"
+
+      - name: Attest build provenance (SLSA Level 3)
+        if: ${{ inputs.publish }}
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: "out/${{ steps.meta.outputs.artifact }}"
+
+      - name: Ensure format-versioned release exists & upload assets
+        if: ${{ inputs.publish }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ inputs.format_tag }}"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --title "Impulse Graph Sample Datasets ($TAG)" \
+              --notes "Precompiled .imps sample snapshots built via official impulse-graph CLI in GitHub Actions with SLSA Level 3 provenance. See catalog.json and each dataset's LICENSE.md for upstream licenses and citations."
+          fi
+          gh release upload "$TAG" \
+            "out/${{ steps.meta.outputs.artifact }}" \
+            "out/${{ steps.meta.outputs.artifact }}.sha256" \
+            "out/${{ steps.meta.outputs.artifact }}.LICENSE.md" \
+            --clobber

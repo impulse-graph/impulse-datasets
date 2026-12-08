@@ -1,0 +1,14 @@
+name: law-twitter-2010
+artifact: law_twitter_2010.imps
+format_version: "0x000B"
+redistributable: false
+download_mode: direct_http
+health_check: head_only
+license: Custom-Academic-LAW-SNAP
+license_url: https://law.di.unimi.it/webdata/twitter-2010/
+upstream:
+  project: Laboratory for Web Algorithmics (LAW) — twitter-2010 (GAPBS twitter)
+  homepage: https://law.di.unimi.it/webdata/twitter-2010/
+  source_urls:
+    - https://snap.stanford.edu/data/twitter-2010.txt.gz
+  citation: "Kwak H, Lee C, Park H, Moon S (2010). What is Twitter, a Social Network or a News Media? WWW 2010."

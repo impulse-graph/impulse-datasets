@@ -1,0 +1,14 @@
+name: snap-livejournal
+artifact: snap_livejournal.imps
+format_version: "0x000B"
+redistributable: false
+download_mode: direct_http
+health_check: head_only
+license: Custom-Academic-SNAP
+license_url: https://snap.stanford.edu/data/soc-LiveJournal1.html
+upstream:
+  project: Stanford SNAP — soc-LiveJournal1
+  homepage: https://snap.stanford.edu/data/soc-LiveJournal1.html
+  source_urls:
+    - https://snap.stanford.edu/data/soc-LiveJournal1.txt.gz
+  citation: "Backstrom L, Huttenlocher D, Kleinberg J, Lan X (2006). Group Formation in Large Social Networks: Membership, Growth, and Evolution. KDD 2006."
