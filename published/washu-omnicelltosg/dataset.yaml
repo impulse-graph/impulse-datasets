@@ -5,7 +5,7 @@ redistributable: true
 download_mode: hf_hub
 health_check: head_only
 license: MIT
-license_url: https://github.com/FuhaiLiAiLab/OmniCellTOSG/blob/main/LICENSE
+license_url: https://github.com/FuhaiLiAiLab/OmniCellTOSG/blob/main/README.md#-license-and-contributions
 upstream:
   project: OmniCellTOSG (Fuhai Li AI Lab, Washington University in St. Louis)
   homepage: https://github.com/FuhaiLiAiLab/OmniCellTOSG

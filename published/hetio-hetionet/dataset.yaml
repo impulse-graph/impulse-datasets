@@ -5,7 +5,7 @@ redistributable: true
 download_mode: direct_http
 health_check: full_build
 license: CC0-1.0
-license_url: https://github.com/hetio/hetionet/blob/main/LICENSE.md
+license_url: https://github.com/hetio/hetionet/blob/main/README.md#license
 upstream:
   project: Hetionet v1.0
   homepage: https://het.io/

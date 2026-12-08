@@ -39,11 +39,22 @@ def main() -> int:
                 continue
 
             if hc == "skip" or meta.get("download_mode") == "synthetic":
-                print(f"[SKIP] {bucket}/{name} (download_mode={meta.get('download_mode')}, health_check={hc})")
+                # Still verify license_url on synthetic datasets
+                lic_url = meta.get("license_url")
+                if lic_url:
+                    ok, code, msg = check_url_alive(lic_url)
+                    tag = "OK" if ok else "FAIL"
+                    print(f"[{tag}] {bucket}/{name} (license_url): {lic_url} -> {msg}")
+                    if not ok:
+                        failures.append(f"{bucket}/{name} (license_url): {lic_url} ({msg})")
+                else:
+                    print(f"[SKIP] {bucket}/{name} (download_mode={meta.get('download_mode')}, health_check={hc})")
                 continue
 
             upstream = meta.get("upstream") or {}
             urls = []
+            if meta.get("license_url"):
+                urls.append(meta["license_url"])
             if hc == "homepage_only":
                 if upstream.get("homepage"):
                     urls.append(upstream["homepage"])

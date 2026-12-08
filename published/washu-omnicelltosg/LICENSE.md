@@ -6,7 +6,7 @@
 | **Official Repository** | https://github.com/FuhaiLiAiLab/OmniCellTOSG |
 | **Official Dataset Hub** | https://huggingface.co/datasets/FuhaiLiAiLab/OmniCellTOSG_Dataset |
 | **Upstream License** | **MIT License** (`MIT`) |
-| **Official License Statement** | https://github.com/FuhaiLiAiLab/OmniCellTOSG/blob/main/LICENSE |
+| **Official License Statement** | https://github.com/FuhaiLiAiLab/OmniCellTOSG/blob/main/README.md#-license-and-contributions |
 | **Source Files Downloaded** | `internal_edge_index.npy` (Transcript $\to$ Protein), `ppi_edge_index.npy` (Protein $\to$ Protein) |
 | **Redistributable as Precompiled `.imps`?** | **YES** (`redistributable: true`) |
 
