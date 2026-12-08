@@ -6,7 +6,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from impulse_graph import Snapshot
+from impulse_graph import Snapshot, compile_impscm
 
 
 def verify(imps_path: Path) -> None:
@@ -16,7 +16,18 @@ def verify(imps_path: Path) -> None:
         assert snap.domain("Intersection").node_count == 23_947_347
         rel = snap.relation("ROAD")
         assert rel["has_csr"] and rel["has_csc"]
-        hop3 = snap.domain("Intersection").from_node(0).out("ROAD").out("ROAD").out("ROAD").count()
+        prog = compile_impscm(
+            """
+            (query
+              (param $n (id "Intersection"))
+              (let ((f1 (walk :fwd "ROAD" (seed "Intersection" $n)))
+                    (f2 (walk :fwd "ROAD" f1))
+                    (f3 (walk :fwd "ROAD" f2)))
+                (collect :frontier-ids "reached" f3)))
+            """,
+            snapshot=snap,
+        )
+        hop3 = len(prog.execute(snap, params={"n": 0})["reached"])
         print(f"PASS dimacs_road_usa.imps (v{ver}): edges={rel['edge_count']:,}, 3-hop(0)={hop3:,}")
 
 

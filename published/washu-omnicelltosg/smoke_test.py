@@ -6,7 +6,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from impulse_graph import Snapshot
+from impulse_graph import Snapshot, compile_impscm
 
 
 def verify(imps_path: Path) -> None:
@@ -16,13 +16,17 @@ def verify(imps_path: Path) -> None:
         assert snap.domain_count() == 2
         assert snap.relation_count() == 2
         assert all(r["has_csr"] and r["has_csc"] for r in snap.relations())
-        reached = (
-            snap.domain("Transcript")
-            .from_nodes([0, 1, 2, 3, 4])
-            .out("ENCODES")
-            .out("PPI")
-            .to_list()
+        prog = compile_impscm(
+            """
+            (query
+              (param $seeds (frontier "Transcript"))
+              (let ((p1 (walk :fwd "ENCODES" $seeds))
+                    (p2 (walk :fwd "PPI" p1)))
+                (collect :frontier-ids "proteins" p2)))
+            """,
+            snapshot=snap,
         )
+        reached = prog.execute(snap, params={"seeds": [0, 1, 2, 3, 4]})["proteins"]
         print(f"PASS washu_omnicelltosg.imps (v{ver}): 5-transcript ENCODES->PPI reached={len(reached)} proteins")
 
 

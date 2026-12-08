@@ -6,7 +6,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from impulse_graph import Snapshot
+from impulse_graph import Snapshot, compile_impscm
 
 
 def verify(imps_path: Path) -> None:
@@ -15,7 +15,17 @@ def verify(imps_path: Path) -> None:
         assert ver in (10, 11)
         rel = snap.relation("FOLLOWS")
         assert rel["has_csr"] and rel["has_csc"]
-        hop2 = snap.domain("User").from_node(0).out("FOLLOWS").out("FOLLOWS").count()
+        prog = compile_impscm(
+            """
+            (query
+              (param $u (id "User"))
+              (let ((f1 (walk :fwd "FOLLOWS" (seed "User" $u)))
+                    (f2 (walk :fwd "FOLLOWS" f1)))
+                (collect :frontier-ids "reached" f2)))
+            """,
+            snapshot=snap,
+        )
+        hop2 = len(prog.execute(snap, params={"u": 0})["reached"])
         print(f"PASS snap_livejournal.imps (v{ver}): edges={rel['edge_count']:,}, 2-hop(0)={hop2:,}")
 
 

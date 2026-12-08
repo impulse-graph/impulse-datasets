@@ -6,7 +6,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from impulse_graph import Snapshot
+from impulse_graph import Snapshot, compile_impscm
 
 
 def verify(imps_path: Path) -> None:
@@ -17,9 +17,29 @@ def verify(imps_path: Path) -> None:
         rel = snap.relation("CITES")
         assert rel["has_csr"] and rel["has_csc"]
         assert rel["edge_count"] == 1_166_243
-        fwd = snap.domain("Paper").from_node(0).out("CITES").out("CITES").to_list()
-        rev = snap.domain("Paper").from_node(0).in_("CITES").to_list()
-        print(f"PASS ogb_arxiv.imps (v{ver}): 2-hop cites={len(fwd)}, 1-hop cited_by={len(rev)}")
+
+        fwd = compile_impscm(
+            """
+            (query
+              (param $p (id "Paper"))
+              (let ((f1 (walk :fwd "CITES" (seed "Paper" $p)))
+                    (f2 (walk :fwd "CITES" f1)))
+                (collect :frontier-ids "reached" f2)))
+            """,
+            snapshot=snap,
+        )
+        rev = compile_impscm(
+            """
+            (query
+              (param $p (id "Paper"))
+              (let ((f1 (walk :rev "CITES" (seed "Paper" $p))))
+                (collect :frontier-ids "cited_by" f1)))
+            """,
+            snapshot=snap,
+        )
+        f_out = fwd.execute(snap, params={"p": 0})["reached"]
+        r_out = rev.execute(snap, params={"p": 0})["cited_by"]
+        print(f"PASS ogb_arxiv.imps (v{ver}): 2-hop cites={len(f_out)}, 1-hop cited_by={len(r_out)}")
 
 
 def main() -> int:

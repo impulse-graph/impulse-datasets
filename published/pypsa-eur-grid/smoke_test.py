@@ -6,7 +6,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from impulse_graph import Snapshot
+from impulse_graph import Snapshot, compile_impscm
 
 
 def verify(imps_path: Path) -> None:
@@ -17,7 +17,17 @@ def verify(imps_path: Path) -> None:
         rel = snap.relation("TRANSMISSION_LINE")
         assert n_buses > 1_000, f"Unexpectedly few EU buses: {n_buses}"
         assert rel["has_csr"] and rel["has_csc"]
-        comp = snap.domain("Bus").from_node(0).repeat_until_stable("TRANSMISSION_LINE").to_list()
+
+        prog = compile_impscm(
+            """
+            (query
+              (param $b (id "Bus"))
+              (let ((comp (walk :fwd "TRANSMISSION_LINE" (seed "Bus" $b) :transitive*)))
+                (collect :frontier-ids "comp" comp)))
+            """,
+            snapshot=snap,
+        )
+        comp = prog.execute(snap, params={"b": 0})["comp"]
         print(f"PASS pypsa_eur_grid.imps (v{ver}): buses={n_buses:,}, edges={rel['edge_count']:,}, component_from_0={len(comp):,}")
 
 

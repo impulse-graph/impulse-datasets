@@ -6,7 +6,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from impulse_graph import Snapshot
+from impulse_graph import Snapshot, compile_impscm
 
 
 def verify(imps_path: Path) -> None:
@@ -15,14 +15,20 @@ def verify(imps_path: Path) -> None:
         assert ver in (10, 11)
         assert snap.domain_count() == 4
         assert all(r["has_csr"] and r["has_csc"] for r in snap.relations())
-        # APT29 (G0016) -> techniques -> mitigations via reverse CSC
-        mits = (
-            snap.domain("ThreatGroup")
-            .from_key("G0016")
-            .out("GROUP_USES_TECHNIQUE")
-            .in_("MITIGATES")
-            .to_key_set()
+        assert snap.metadata().get("dataset.license") == "Apache-2.0"
+
+        g0016 = snap.domain("ThreatGroup").to_dense_id("G0016")
+        prog = compile_impscm(
+            """
+            (query
+              (param $grp (id "ThreatGroup"))
+              (let ((techs (walk :fwd "GROUP_USES_TECHNIQUE" (seed "ThreatGroup" $grp)))
+                    (mits  (walk :rev "MITIGATES" techs)))
+                (collect :frontier-ids "mits" mits)))
+            """,
+            snapshot=snap,
         )
+        mits = prog.execute(snap, params={"grp": g0016})["mits"]
         assert len(mits) > 0, "Expected mitigations for APT29 (G0016)"
         print(f"PASS mitre_attack_enterprise.imps (v{ver}): APT29 (G0016) mitigations={len(mits)}")
 
