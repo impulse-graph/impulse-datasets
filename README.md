@@ -68,4 +68,21 @@ impulse-graph snapshot validate /tmp/coupled_grid.imps --strict-alignment
 python3 published/impulse-coupled-grid/smoke_test.py --imps /tmp/coupled_grid.imps
 ```
 
+## Citation
+
+When using datasets from this repository in academic work, please cite **both** the original upstream dataset publication (see each dataset's `LICENSE.md` / `dataset.yaml`) and this collection ([`CITATION.cff`](CITATION.cff)):
+
+```bibtex
+@dataset{granden2026impulsedatasets,
+  author  = {Granden, Jesse},
+  title   = {{Impulse Graph Datasets (impulse-datasets)}},
+  version = {fmt-v0.11},
+  year    = {2026},
+  license = {Apache-2.0},
+  url     = {https://github.com/impulse-graph/impulse-datasets}
+}
+```
+
+---
+
 Build scripts and workflows in this repository are licensed under **[Apache 2.0](LICENSE)**.
