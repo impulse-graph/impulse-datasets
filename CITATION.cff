@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use precompiled snapshots or recipes from impulse-datasets, please cite both this collection and the original upstream dataset authors listed in each dataset's LICENSE.md."
+title: "Impulse Graph Datasets (impulse-datasets)"
+type: dataset
+version: "fmt-v0.11"
+date-released: "2026-12-08"
+license: Apache-2.0
+url: "https://github.com/impulse-graph/impulse-datasets"
+repository-code: "https://github.com/impulse-graph/impulse-datasets"
+abstract: >-
+  Reproducible build recipes, upstream license and provenance manifests, and
+  CI-published precompiled Impulse Binary Snapshot (.imps) graph datasets with
+  SHA-256 digests and SLSA Level 3 provenance attestations.
+keywords:
+  - graph-datasets
+  - knowledge-graphs
+  - benchmark-datasets
+  - reproducibility
+  - impulse-graph
+authors:
+  - family-names: Granden
+    given-names: Jesse
